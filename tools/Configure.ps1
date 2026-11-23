@@ -245,13 +245,13 @@ Report 'Silverlight 4 SDK' (First-Existing @("$pf86\Microsoft SDKs\Silverlight\v
 Report 'XNA Game Studio 4' (First-Existing @("$pf86\Microsoft XNA\XNA Game Studio\v4.0\References\Windows\x86")) `
     'optional: install XNA Game Studio 4, for IntelliSense text on the XNA parts (Install-ApiDocs.ps1)'
 
-# xsdk in WSL, where native libraries are built: its DLL support (elf2xex.py --dll) and its toolchain.
+# xsdk in WSL, where native libraries are built: its DLL support (elf2xex.py --title-dll) and its toolchain.
 $xsdk = ''
 if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
     # Without WSL installed, wsl.exe says so on stderr, which Windows PowerShell would otherwise stop on.
     $answer = try {
         $ErrorActionPreference = 'Continue'
-        & wsl.exe -e bash -lc 'grep -q -- --dll ${XSDK:-~/xsdk}/tools/elf2xex.py && test -x ~/xsdk-gcc/bin/powerpc-xsdk-elf-gcc && echo ok' 2>$null
+        & wsl.exe -e bash -lc 'grep -q -- --title-dll ${XSDK:-~/xsdk}/tools/elf2xex.py && test -x ~/xsdk-gcc/bin/powerpc-xsdk-elf-gcc && echo ok' 2>$null
     } catch { '' }
     $ErrorActionPreference = 'Stop'
     if ("$answer".Trim() -eq 'ok') {

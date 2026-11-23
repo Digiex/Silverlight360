@@ -33,8 +33,8 @@ Build any sample with `tools\Build-XboxApp.ps1 -Project <csproj>` and run its `b
 DLL keeps between calls. Then it asks the kernel for the same module with `XexLoadImage`, `XexGetModuleHandle` and
 `XexGetProcedureAddress`. It passes all 8 checks in xenia-edge and on a console (2.0.17559) that runs unsigned code.
 
-The DLL is built with [xsdk](https://github.com/xenosworks/xsdk), and needs its DLL support (`elf2xex.py --dll`), which
-is in the `dll-modules` branch of [jessenic/xsdk](https://github.com/jessenic/xsdk/tree/dll-modules) until
+The DLL is built with [xsdk](https://github.com/xenosworks/xsdk), and needs its DLL support (`elf2xex.py --title-dll`),
+which is in the `dll-modules` branch of [jessenic/xsdk](https://github.com/jessenic/xsdk/tree/dll-modules) until
 [xenosworks/xsdk#4](https://github.com/xenosworks/xsdk/pull/4) is merged. Build xsdk's toolchain as its own docs say
 (in WSL, `~/xsdk-gcc`), then:
 
@@ -52,9 +52,9 @@ XSDK=~/xsdk bash samples/NativeLibrary/native/build.sh
 
 What a DLL of your own needs, to load on a console as well as in xenia:
 
-- **A load address that's free on the console.** `native/testlib.ld` links it at 0x8F000000 and `build.sh` gives
-  elf2xex the same `--base`. A console running a Silverlight app has 0x8A000000, 0x8C000000 and 0x8E000000 taken, and
-  there the module can't load. xenia has them free, so it doesn't show. A module that doesn't load becomes a call
+- **A load address that's free on the console.** `build.sh` links it at 0x8F000000 (its `BASE`, which
+  `native/testlib.ld` gets as the symbol `xsdk_dll_base`), and elf2xex reads the base from that symbol. A console
+  running a Silverlight app has 0x8A000000, 0x8C000000 and 0x8E000000 taken, and there the module can't load. xenia has them free, so it doesn't show. A module that doesn't load becomes a call
   through a null pointer at its first `DllImport`, which took the console down.
 - **`XexLoadImage` asked as the CLR asks:** with the path the CLR loaded it by (`GAME:\` before its name) and flags 9,
   a DLL of the title's process. A title's request without the title bit (0x1) is refused with

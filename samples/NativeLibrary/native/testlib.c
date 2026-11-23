@@ -1,8 +1,8 @@
 /* A DLL for the NativeLibrary sample: exports whose results the app can check, one through a pointer it passes. */
 #include <stdint.h>
 
-/* An export record for elf2xex --dll: the ordinal, then the address, in a section that isn't loaded, as xsdk's import
-   records are (xsdk tools/gen_imports.py). */
+/* An export record for elf2xex --title-dll: the ordinal, then the address, in a section that isn't loaded, as xsdk's
+   import records are (xsdk tools/gen_imports.py). */
 #define TESTLIB_EXPORT(ordinal, function) \
 	__asm__("\t.section .xsdk.exports, \"\"\n\t.long " #ordinal "\n\t.long " #function "\n\t.previous")
 
