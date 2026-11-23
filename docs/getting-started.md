@@ -12,7 +12,7 @@
 
   That gives `..\apps\Plex`, the folder to pass as `-DonorApp`.
 - Optional: **Python 3.7 or later** for the test server, and **7-Zip 15.06 or later** for a `.rar` app download Windows' `tar.exe` can't open.
-- **xenia-edge** to run the apps: the `silverlight-build` branch of [jessenic/xenia-edge](https://github.com/jessenic/xenia-edge/tree/silverlight-build), which native images need. Its binary build is the [silverlight-build-20261105 release](https://github.com/jessenic/xenia-edge/releases/tag/silverlight-build-20261105), which step 1 downloads if you have no xenia-edge (see [Status under xenia](xenia-status.md)).
+- **[xenia-edge](https://github.com/has207/xenia-edge)** to run the apps, a build of commit 1198c6b or later for native images. Step 1 downloads its Windows build of that commit, the [1198c6b release](https://github.com/has207/xenia-edge/releases/tag/1198c6b), if you have no xenia-edge (see [Status under xenia](xenia-status.md)).
 - Optional, for more IntelliSense text: the Silverlight 4 SDK and XNA Game Studio 4.
 - Optional, for a native library (DLL) of the app's own in C: [xsdk](https://github.com/xenosworks/xsdk)'s DLL support and toolchain in WSL ([Samples](samples.md), NativeLibrary).
 

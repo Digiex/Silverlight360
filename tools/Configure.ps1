@@ -27,8 +27,10 @@ missing, or to update XboxNGen. It checks:
     xenia-edge             found by XboxNGen's tools\Configure.ps1, which this
                            runs: -Xenia, the XENIA_EDGE environment variable,
                            the last configuration, xenia-edge\ beside this
-                           repository or PATH; else it offers to download the
-                           silverlight-build release xenia-edge needs
+                           repository or PATH; else it offers to download
+                           xenia-edge's Windows build (an older one without
+                           --disable_ui, of the silverlight-build branch of
+                           jessenic/xenia-edge, isn't used)
   Optional:
     Python 3.7 or later    python on PATH: the test server
                            (samples\TestServer)
@@ -288,15 +290,22 @@ if (-not $SkipXboxNGen) {
         $pathXenia = Get-Command xenia_edge.exe -ErrorAction SilentlyContinue
         $released = @(Get-ChildItem -LiteralPath "$parent\xenia-edge" -Filter xenia_edge.exe -Depth 1 -ErrorAction SilentlyContinue |
             ForEach-Object FullName)
-        $knownXenia = First-Existing (@($Xenia, $env:XENIA_EDGE, $previous.Xenia) + $released + @(
+        # Only one with --disable_ui, which XboxNGen's runs pass: builds of the silverlight-build branch of
+        # jessenic/xenia-edge have --headless instead.
+        $knownXenia = @(@($Xenia, $env:XENIA_EDGE, $previous.Xenia) + $released + @(
             "$parent\xenia-edge\build\bin\Windows\Release\xenia_edge.exe",
             "$parent\..\xenia-edge\build\bin\Windows\Release\xenia_edge.exe",
-            $(if ($pathXenia) { $pathXenia.Source })))
+            $(if ($pathXenia) { $pathXenia.Source }))) |
+            Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Where-Object {
+                $current = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($_)).Contains('disable_ui needs unattended')
+                if (-not $current) { Write-Warning "$_ has no --disable_ui: it's an older xenia-edge, so it isn't used" }
+                $current
+            } | Select-Object -First 1
         $ngenArgs = @{ NonInteractive = $true; Silverlight360 = $sdkRoot }
         if ($knownXenia) {
             $ngenArgs.Xenia = $knownXenia
         } elseif ($DownloadXenia -or (-not $NonInteractive -and
-                (Read-Host "No xenia-edge found. Download the silverlight-build release XboxNGen needs? (Y/n)") -notmatch '^n')) {
+                (Read-Host "No xenia-edge found. Download the Windows build XboxNGen needs? (Y/n)") -notmatch '^n')) {
             $ngenArgs.DownloadXenia = $true
         }
         Write-Host "XboxNGen's Configure.ps1:"

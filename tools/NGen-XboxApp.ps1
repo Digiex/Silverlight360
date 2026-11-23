@@ -20,8 +20,8 @@ Then compiles, in the package folder (or a copy of it, -Output):
     image yet (or -Assemblies), one xenia-edge run each, from 0x95000000 up
     (with -Platform: all of them again, after the platform's).
 
-xenia-edge has to be the silverlight-build branch of jessenic/xenia-edge, which
-Configure.ps1 downloads when it finds none. XboxNGen releases before its tools
+xenia-edge has to be has207/xenia-edge from commit 1198c6b on, whose Windows
+build Configure.ps1 downloads when it finds none. XboxNGen releases before its tools
 were PowerShell (v0.1.1 and older) also need Python 3.7 or later as python.
 
 The images are unsigned: they run in xenia-edge and on a console that runs

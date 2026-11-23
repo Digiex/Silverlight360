@@ -11,6 +11,16 @@ Silverlight apps run on a current build of [xenia-edge](https://github.com/has20
 
 An older build needs those commits.
 
+[Native images](native-images.md) need these too, in `edge` since 22 November 2026 (the [1198c6b](https://github.com/has207/xenia-edge/releases/tag/1198c6b) build has them all):
+
+| Commit | What it adds |
+|---|---|
+| [Add XexReserveCodeBuffer and XexCommitCodeBuffer, and fill DmGetSystemInfo's flags](https://github.com/has207/xenia-edge/commit/fe89a165753d12bfde6d7ecad8a468871794d37b) | The devkit code buffers the zapper needs. |
+| [Reset the indirection slots of swept code](https://github.com/has207/xenia-edge/commit/3334bba50a70a0328112b6c9dc3a0ee6987a55f7) | Code patched in place runs as patched. |
+| [Deliver access violations to the guest's exception handlers](https://github.com/has207/xenia-edge/commit/706495a69b682867e8f3e67215db2b62f01a6b21) | The CLR's own handlers take the faults it expects. |
+| [Fix non-blocking TCP connects blocking the guest](https://github.com/has207/xenia-edge/commit/00f6c1b36b3300ecb56f06faf6d3ddbd4ebc2764), [socket option values](https://github.com/has207/xenia-edge/commit/d3b35724e7ff69c7fe017efcaf3d191e18810259), [IPPROTO_IP options](https://github.com/has207/xenia-edge/commit/1198c6bbcbe82649905f8657572f71d57e8093e4) | Sockets that behave as the console's do. |
+| [Add --unattended and --disable_ui](https://github.com/has207/xenia-edge/commit/4c001c795cc43fbbdcf92c1b346c917886654b50) | Runs with no window and no one to answer dialogs: `--unattended=true --disable_ui=true`. |
+
 ## Works
 
 | | Tested with |
