@@ -214,7 +214,7 @@
   .\tools\Expand-GodPackage.ps1 $env:USERPROFILE\Downloads\PlexApp_v0.0.1.7.zip -Output ..\apps</code></p>
 <p>That gives <code>..\apps\Plex</code>, the folder to pass as <code>-DonorApp</code>.
 - Optional: <strong>Python 3.7 or later</strong> for the test server, and <strong>7-Zip 15.06 or later</strong> for a <code>.rar</code> app download Windows' <code>tar.exe</code> can't open.
-- <strong>xenia-edge</strong> to run the apps: the <code>silverlight-build</code> branch of <a href="https://github.com/jessenic/xenia-edge/tree/silverlight-build">jessenic/xenia-edge</a>, which native images need. Its binary build is the <a href="https://github.com/jessenic/xenia-edge/releases/tag/silverlight-build-20261105">silverlight-build-20261105 release</a>, which step 1 downloads if you have no xenia-edge (see <a href="../xenia-status/">Status under xenia</a>).
+- <strong><a href="https://github.com/has207/xenia-edge">xenia-edge</a></strong> to run the apps, a build of commit 1198c6b or later for native images. Step 1 downloads its Windows build of that commit, the <a href="https://github.com/has207/xenia-edge/releases/tag/1198c6b">1198c6b release</a>, if you have no xenia-edge (see <a href="../xenia-status/">Status under xenia</a>).
 - Optional, for more IntelliSense text: the Silverlight 4 SDK and XNA Game Studio 4.
 - Optional, for a native library (DLL) of the app's own in C: <a href="https://github.com/xenosworks/xsdk">xsdk</a>'s DLL support and toolchain in WSL (<a href="../samples/">Samples</a>, NativeLibrary).</p>
 <h3 id="getting-the-silverlight-3-sdk">Getting the Silverlight 3 SDK<a class="headerlink" href="#getting-the-silverlight-3-sdk" title="Permanent link">&para;</a></h3>

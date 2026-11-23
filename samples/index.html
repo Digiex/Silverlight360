@@ -283,8 +283,8 @@
 <code>DllImport</code> by ordinal: 32- and 64-bit arguments and results, a pinned buffer the DLL reads and writes, and state the
 DLL keeps between calls. Then it asks the kernel for the same module with <code>XexLoadImage</code>, <code>XexGetModuleHandle</code> and
 <code>XexGetProcedureAddress</code>. It passes all 8 checks in xenia-edge and on a console (2.0.17559) that runs unsigned code.</p>
-<p>The DLL is built with <a href="https://github.com/xenosworks/xsdk">xsdk</a>, and needs its DLL support (<code>elf2xex.py --dll</code>), which
-is in the <code>dll-modules</code> branch of <a href="https://github.com/jessenic/xsdk/tree/dll-modules">jessenic/xsdk</a> until
+<p>The DLL is built with <a href="https://github.com/xenosworks/xsdk">xsdk</a>, and needs its DLL support (<code>elf2xex.py --title-dll</code>),
+which is in the <code>dll-modules</code> branch of <a href="https://github.com/jessenic/xsdk/tree/dll-modules">jessenic/xsdk</a> until
 <a href="https://github.com/xenosworks/xsdk/pull/4">xenosworks/xsdk#4</a> is merged. Build xsdk's toolchain as its own docs say
 (in WSL, <code>~/xsdk-gcc</code>), then:</p>
 <pre><code class="language-bash"># In WSL: writes samples/NativeLibrary/testlib.xex, which the project packages. XSDK is the dll-modules checkout
@@ -297,9 +297,9 @@ XSDK=~/xsdk bash samples/NativeLibrary/native/build.sh
 </code></pre>
 <p>What a DLL of your own needs, to load on a console as well as in xenia:</p>
 <ul>
-<li><strong>A load address that's free on the console.</strong> <code>native/testlib.ld</code> links it at 0x8F000000 and <code>build.sh</code> gives
-  elf2xex the same <code>--base</code>. A console running a Silverlight app has 0x8A000000, 0x8C000000 and 0x8E000000 taken, and
-  there the module can't load. xenia has them free, so it doesn't show. A module that doesn't load becomes a call
+<li><strong>A load address that's free on the console.</strong> <code>build.sh</code> links it at 0x8F000000 (its <code>BASE</code>, which
+  <code>native/testlib.ld</code> gets as the symbol <code>xsdk_dll_base</code>), and elf2xex reads the base from that symbol. A console
+  running a Silverlight app has 0x8A000000, 0x8C000000 and 0x8E000000 taken, and there the module can't load. xenia has them free, so it doesn't show. A module that doesn't load becomes a call
   through a null pointer at its first <code>DllImport</code>, which took the console down.</li>
 <li><strong><code>XexLoadImage</code> asked as the CLR asks:</strong> with the path the CLR loaded it by (<code>GAME:\</code> before its name) and flags 9,
   a DLL of the title's process. A title's request without the title bit (0x1) is refused with
