@@ -18,6 +18,9 @@ exclude_docs: |
 
 theme:
   name: readthedocs
+  # Digiex's look (digiex.github.io): the header tile, the theme toggle and
+  # the favicon (overrides/main.html); the colours are docs/extra.css.
+  custom_dir: overrides
   highlightjs: true
   hljs_languages:
     - powershell

@@ -12,12 +12,14 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - 'tools/mkdocs_hooks.py'
+      - 'overrides/**'
       - '.github/workflows/docs.yml'
   pull_request:
     paths:
       - 'docs/**'
       - 'mkdocs.yml'
       - 'tools/mkdocs_hooks.py'
+      - 'overrides/**'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
