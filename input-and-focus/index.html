@@ -3,8 +3,11 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://digiex.github.io/Silverlight360/input-and-focus/" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="An SDK for the Xbox 360 Silverlight platform" /><link rel="canonical" href="https://digiex.github.io/Silverlight360/input-and-focus/" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#43a6df" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e7cb3" />
     <title>Input and focus - Silverlight360</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
@@ -25,7 +28,11 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/xml.min.js"></script>
-      <script>hljs.highlightAll();</script> 
+      <script>hljs.highlightAll();</script>
+  <script>
+    // The theme picked with the toggle (light or dark), else the browser's.
+    try { var t = localStorage.getItem("digiex-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 
 <body class="wy-body-for-nav" role="document">
@@ -34,12 +41,20 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Silverlight360
-        </a><div role="search">
+        <a class="digiex-logo" href="https://digiex.github.io/" aria-label="Digiex on GitHub: all the projects">
+          <img src="../assets/digiex-logo.png" alt="Digiex" width="117" height="44" />
+        </a>
+        <a class="site-title" href="..">Silverlight360</a>
+        <span class="site-tagline">An SDK for the Xbox 360 Silverlight platform</span>
+  <div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
   </form>
 </div>
+        <button class="theme-toggle" type="button" id="theme-toggle" data-auto="Automatic theme" data-light="Light theme" data-dark="Dark theme" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+          <span id="theme-label">Theme</span>
+        </button>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -321,6 +336,7 @@
     
   </span>
 </div>
+  
     <script src="../js/jquery-3.6.0.min.js"></script>
     <script>var base_url = "..";</script>
     <script src="../js/theme_extra.js"></script>
@@ -331,6 +347,27 @@
             SphinxRtdTheme.Navigation.enable(true);
         });
     </script>
+  <script>
+    // Theme toggle: automatic (the browser's), light, dark, in turn. The
+    // choice is remembered; automatic forgets it.
+    (function () {
+      var root = document.documentElement, button = document.getElementById("theme-toggle"),
+          label = document.getElementById("theme-label"), next = { "": "light", light: "dark", dark: "" };
+      if (!button) return;
+      var names = { "": button.dataset.auto, light: button.dataset.light, dark: button.dataset.dark };
+      function show() {
+        label.textContent = names[root.dataset.theme || ""];
+      }
+      button.addEventListener("click", function () {
+        var theme = next[root.dataset.theme || ""];
+        if (theme) { root.dataset.theme = theme; } else { delete root.dataset.theme; }
+        try { if (theme) { localStorage.setItem("digiex-theme", theme); } else { localStorage.removeItem("digiex-theme"); } } catch (e) {}
+        show();
+      });
+      button.hidden = false;
+      show();
+    })();
+  </script>
 
 </body>
 </html>
