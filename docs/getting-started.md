@@ -1,5 +1,9 @@
 # Getting started
 
+> **Not recommended for new projects:** use the [Xbox 360 Homebrew App Development Kit](https://digiex.github.io/Xbox360ADK/)
+> instead, which runs .NET 10 and Avalonia on the console. Silverlight360 is still a good tool for existing Silverlight
+> projects and for modding apps already built for the Xbox 360 Silverlight platform.
+
 ## What you need
 
 - Windows with **MSBuild 14 or later**: Visual Studio 2015 to 2026, or their Build Tools (see [Projects and Visual Studio](project-setup.md)).

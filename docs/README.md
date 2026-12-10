@@ -1,5 +1,9 @@
 # Silverlight360 documentation
 
+> **Not recommended for new projects:** use the [Xbox 360 Homebrew App Development Kit](https://digiex.github.io/Xbox360ADK/)
+> instead, which runs .NET 10 and Avalonia on the console. Silverlight360 is still a good tool for existing Silverlight
+> projects and for modding apps already built for the Xbox 360 Silverlight platform.
+
 Silverlight360 builds C# and XAML Silverlight apps for the Xbox 360 Silverlight platform, the one Netflix, YouTube and the other Xbox 360 apps used. The output is a package with a `default.xex` you can run in the [xenia-edge](https://github.com/has207/xenia-edge) emulator.
 
 ![The CatalogBrowser sample](images/samples/catalog-browser.png)

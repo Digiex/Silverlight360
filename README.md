@@ -1,5 +1,9 @@
 # Silverlight360
 
+> **Not recommended for new projects:** use the [Xbox 360 Homebrew App Development Kit](https://digiex.github.io/Xbox360ADK/)
+> instead, which runs .NET 10 and Avalonia on the console. Silverlight360 is still a good tool for existing Silverlight
+> projects and for modding apps already built for the Xbox 360 Silverlight platform.
+
 An SDK for the Xbox 360 Silverlight platform.
 
 Builds C# and XAML Silverlight apps that run on the Xbox 360 Silverlight
